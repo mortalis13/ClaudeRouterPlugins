@@ -1,0 +1,64 @@
+{
+  "HOST": "0.0.0.0",
+  "PORT": 8086,
+  "transformers": [
+    {
+      "path": "c:/Users/User/.claude-code-router/plugins/codex.js"
+    },
+    {
+      "path": "c:/Users/User/.claude-code-router/plugins/copilot.js"
+    },
+    {
+      "path": "c:/Users/User/.claude-code-router/plugins/jetbrains.js",
+      "options": {
+        "token": "eyJhb...",
+        "license": "1234ABCD"
+      }
+    }
+  ],
+  "Router": {
+    "default": "copilot,claude-sonnet-4.6"
+  },
+  "Providers": [
+    {
+      "name": "copilot",
+      "api_base_url": "https://api.githubcopilot.com/chat/completions",
+      "models": [
+        "claude-sonnet-4.6"
+      ],
+      "transformer": {
+        "use": [
+          "copilot"
+        ]
+      },
+      "api_key": "ghu_..."
+    },
+    {
+      "name": "jetbrains",
+      "api_base_url": "https://api.jetbrains.ai/user/v5/llm/anthropic/v1/messages",
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "transformer": {
+        "use": [
+          "jetbrains"
+        ]
+      },
+      "api_key": "dummy"
+    },
+    {
+      "name": "codex",
+      "api_base_url": "https://chatgpt.com/backend-api/codex/responses",
+      "models": [
+        "gpt-5.2",
+        "gpt-5.2-codex"
+      ],
+      "transformer": {
+        "use": [
+          "codex"
+        ]
+      },
+      "api_key": "dummy"
+    }
+  ]
+}
